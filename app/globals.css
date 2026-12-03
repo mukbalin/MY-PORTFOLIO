@@ -2248,16 +2248,16 @@ body:has(dialog[open]) .custom-cursor {
   border-radius: 0;
 }
 
-/* A warm, graphic editorial system replaces the former space theme. */
+/* A dark, developer-inspired palette keeps the editorial layout intact. */
 :root {
-  --bg: #f4f0e7;
-  --surface: #fffdf7;
-  --cyan: #f15a35;
-  --cyan-muted: #a53d25;
-  --text: #201d1a;
-  --muted: #6f675e;
-  --border: #d7cebf;
-  color-scheme: light;
+  --bg: #080d12;
+  --surface: #101922;
+  --cyan: #55d6ff;
+  --cyan-muted: #79cde2;
+  --text: #e8f0f6;
+  --muted: #9aa9b8;
+  --border: #273746;
+  color-scheme: dark;
 }
 
 html {
@@ -2272,7 +2272,11 @@ body {
 }
 
 body::before {
-  content: none;
+  content: "";
+  background:
+    radial-gradient(ellipse at 76% 18%, #12324765, transparent 46%),
+    radial-gradient(ellipse at 14% 78%, #10233155, transparent 48%),
+    linear-gradient(120deg, #0b1118, #080d12 75%);
 }
 
 ::selection {
@@ -2307,7 +2311,7 @@ textarea:focus-visible {
   height: 82px;
   border-top: 0;
   border-bottom: 1px solid var(--border);
-  background: #f4f0e7ed;
+  background: #080d12ed;
   backdrop-filter: blur(16px);
 }
 
@@ -2368,8 +2372,8 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  background: var(--cyan);
   color: var(--bg);
-  background: var(--text);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -2379,7 +2383,7 @@ textarea:focus-visible {
 }
 
 .header-cta:hover {
-  background: var(--cyan-muted);
+  background: #9ae7ff;
   transform: translateY(-2px);
 }
 
@@ -2469,8 +2473,8 @@ textarea:focus-visible {
 .status-dot {
   width: 8px;
   height: 8px;
-  background: #78a76b;
-  box-shadow: 0 0 0 4px #78a76b24;
+  background: #70e0a1;
+  box-shadow: 0 0 0 4px #70e0a124;
 }
 
 .hero-content {
@@ -2560,7 +2564,7 @@ textarea:focus-visible {
   border: 0;
   padding: 12px 20px;
   gap: 18px;
-  background: var(--text);
+  background: var(--cyan);
   color: var(--bg);
   font-family: var(--font-body), Arial, sans-serif;
   font-size: 10px;
@@ -2569,7 +2573,7 @@ textarea:focus-visible {
 }
 
 .button:hover {
-  background: var(--cyan-muted);
+  background: #9ae7ff;
   box-shadow: none;
   transform: translateY(-3px);
 }
@@ -2610,7 +2614,7 @@ textarea:focus-visible {
   z-index: -1;
   inset: 5% 7% 7% 4%;
   border-radius: 46% 46% 5% 5%;
-  background: #d5e355;
+  background: linear-gradient(145deg, #55d6ff, #26789c);
   transform: rotate(5deg);
   animation: float-shape 7s ease-in-out infinite;
 }
@@ -2621,7 +2625,7 @@ textarea:focus-visible {
   overflow: hidden;
   border: 7px solid var(--surface);
   border-radius: 48% 48% 3% 3%;
-  background: #dccbb4;
+  background: #162431;
   box-shadow: 16px 16px 0 var(--cyan);
 }
 
@@ -2691,8 +2695,8 @@ textarea:focus-visible {
   padding: 15px 0 13px;
   border-top: 1px solid var(--text);
   border-bottom: 1px solid var(--text);
-  color: var(--bg);
-  background: var(--text);
+  color: var(--text);
+  background: #0e1922;
 }
 
 .creative-marquee > div {
@@ -2706,7 +2710,7 @@ textarea:focus-visible {
 }
 
 .creative-marquee i {
-  color: #d5e355;
+  color: var(--cyan);
   font-style: normal;
   font-size: 16px;
 }
@@ -2779,7 +2783,7 @@ textarea:focus-visible {
 
 .home-project-card:hover {
   transform: translateY(-6px);
-  box-shadow: 12px 12px 0 #f15a3530;
+  box-shadow: 12px 12px 0 #55d6ff18;
 }
 
 .home-project-art {
@@ -2788,17 +2792,17 @@ textarea:focus-visible {
   overflow: hidden;
   display: grid;
   place-items: center;
-  color: var(--bg);
+  color: var(--text);
   background:
-    radial-gradient(ellipse at 74% 27%, #d5e355 0 9%, transparent 9.5%),
-    linear-gradient(135deg, #f15a35 0 48%, #e94d2b 48% 100%);
+    radial-gradient(ellipse at 74% 27%, #55d6ff 0 9%, transparent 9.5%),
+    linear-gradient(135deg, #15364a 0 48%, #102536 48% 100%);
 }
 
 .project-art-index,
 .project-art-caption {
   position: absolute;
   left: 24px;
-  color: #fff7eb;
+  color: #e8f0f6;
   font: 8px var(--font-mono);
   letter-spacing: 1.2px;
 }
@@ -2823,14 +2827,14 @@ textarea:focus-visible {
 }
 
 .project-art-monogram span {
-  color: #d5e355;
+  color: var(--cyan);
 }
 
 .project-art-spark {
   position: absolute;
   top: 15%;
   right: 16%;
-  color: #fff7eb;
+  color: #e8f0f6;
   font-size: clamp(50px, 8vw, 90px);
   animation: sticker-turn 18s linear infinite;
 }
@@ -2872,12 +2876,12 @@ textarea:focus-visible {
   overflow: hidden;
   max-width: none;
   padding: 88px max(76px, calc((100% - 1228px) / 2)) 94px;
-  color: var(--bg);
-  background: var(--cyan);
+  color: var(--text);
+  background: linear-gradient(120deg, #123446, #0d1b27);
 }
 
 .home-cta .eyebrow {
-  color: #662612;
+  color: var(--cyan);
 }
 
 .home-cta h2 {
@@ -2889,26 +2893,26 @@ textarea:focus-visible {
 }
 
 .home-cta h2 span {
-  color: var(--text);
+  color: var(--cyan);
 }
 
 .home-cta .button {
   position: relative;
   z-index: 1;
-  color: var(--text);
-  background: var(--bg);
+  color: var(--bg);
+  background: var(--cyan);
 }
 
 .home-cta .button:hover {
   color: var(--bg);
-  background: var(--text);
+  background: #9ae7ff;
 }
 
 .home-cta-spark {
   position: absolute;
   top: 2%;
   right: 12%;
-  color: #ffcc78;
+  color: var(--cyan);
   font-size: clamp(160px, 30vw, 390px);
   line-height: 1;
   opacity: 0.55;
@@ -2979,7 +2983,7 @@ textarea:focus-visible {
 .tool-filters button[aria-pressed="true"] {
   color: var(--text);
   border-color: var(--cyan);
-  background: #f15a3514;
+  background: #55d6ff12;
 }
 
 .tool-search {
@@ -2995,7 +2999,7 @@ textarea:focus-visible {
 }
 
 .strength-card {
-  box-shadow: 5px 5px 0 #201d1a0a;
+  box-shadow: 5px 5px 0 #00000030;
 }
 
 .work-heading h2 {
@@ -3009,8 +3013,8 @@ textarea:focus-visible {
 .project-art {
   color: var(--text);
   background:
-    radial-gradient(circle at 75% 25%, #d5e355 0 6%, transparent 6.5%),
-    linear-gradient(135deg, #f15a35, #e34827);
+    radial-gradient(circle at 75% 25%, #55d6ff 0 6%, transparent 6.5%),
+    linear-gradient(135deg, #15364a, #102536);
 }
 
 .mini-site-nav > strong,
@@ -3028,35 +3032,36 @@ textarea:focus-visible {
 .mini-site-portrait,
 .mini-site-body img {
   border-color: var(--cyan);
-  background: #dacbb7;
+  background: #162431;
 }
 
 .project-hover {
   color: var(--text);
-  background: #fffdf7dc;
+  background: #101922e8;
 }
 
 .next-project {
-  background: var(--text);
-  color: var(--bg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .next-project > p:not(.eyebrow) {
-  color: #d0c8bb;
+  color: #b6c4d1;
 }
 
 .next-project .eyebrow {
-  color: #ef9b81;
+  color: var(--cyan);
 }
 
 .next-project .button {
-  color: var(--text);
-  background: var(--bg);
+  color: var(--bg);
+  background: var(--cyan);
 }
 
 .project-orbit,
 .project-orbit i {
-  border-color: #f4f0e74d;
+  border-color: #e8f0f64d;
 }
 
 .work-footnote {
@@ -3067,11 +3072,11 @@ textarea:focus-visible {
   border-color: var(--border);
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 20px 100px #201d1a30;
+  box-shadow: 0 20px 100px #00000070;
 }
 
 .project-dialog::backdrop {
-  background: #201d1a88;
+  background: #02070bcc;
   backdrop-filter: blur(6px);
 }
 
@@ -3092,7 +3097,7 @@ textarea:focus-visible {
 .contact-form input,
 .contact-form textarea {
   border-color: var(--border);
-  background: #f4f0e7;
+  background: #0b131c;
   color: var(--text);
 }
 
@@ -3103,7 +3108,7 @@ textarea:focus-visible {
 
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
-  color: #928a7e;
+  color: #8292a2;
 }
 
 .form-note {
@@ -3112,7 +3117,7 @@ textarea:focus-visible {
 
 .custom-cursor .cursor-dot-position span {
   background: var(--cyan);
-  box-shadow: 0 0 12px #f15a3580;
+  box-shadow: 0 0 12px #55d6ff80;
 }
 
 .custom-cursor .cursor-ring-position span {
@@ -3121,7 +3126,7 @@ textarea:focus-visible {
 
 .custom-cursor[data-hover] .cursor-ring-position span {
   border-color: var(--cyan);
-  background: #f15a3518;
+  background: #55d6ff18;
 }
 
 .about-story,
@@ -3245,7 +3250,7 @@ textarea:focus-visible {
     padding: 14px;
     border: 1px solid var(--border);
     background: var(--surface);
-    box-shadow: 0 18px 40px #201d1a20;
+    box-shadow: 0 18px 40px #00000060;
   }
 
   .nav-links.is-open {
