@@ -1,8 +1,9 @@
 ﻿import localFont from "next/font/local";
 import Header from "../components/header";
 import Footer from "../components/footer";
-import Starfield from "../components/starfield";
 import CustomCursor from "../components/custom-cursor";
+import SmoothScroll from "../components/smooth-scroll";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 const outfit = localFont({
   src: "./fonts/outfit.woff2",
@@ -18,24 +19,25 @@ const display = localFont({
 });
 export const metadata = {
   title: {
-    default: "Mukhtar Bello | Web Developer",
+    default: "Mukhtar Bello | Creative Web Developer",
     template: "%s | Mukhtar Bello",
   },
   description:
-    "Enter Mukhtar Bello’s universe. Responsive websites, thoughtful interfaces, and creative web experiences by Mukhtar Bello.",
+    "Mukhtar Bello is a creative web developer turning good ideas into thoughtful, interactive experiences for the web.",
 };
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${outfit.variable} ${display.variable}`}>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <Starfield />
-        <CustomCursor />
-        <Header />
-        {children}
-        <Footer />
+        <SmoothScroll>
+          <a className="skip-link" href="#main">
+            Skip to content
+          </a>
+          <CustomCursor />
+          <Header />
+          {children}
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );

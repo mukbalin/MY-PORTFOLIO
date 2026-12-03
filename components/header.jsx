@@ -3,7 +3,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Icon from "./icon";
-import CopyEmail from "./copy-email";
 const links = [
   ["About", "/about"],
   ["Projects", "/projects"],
@@ -21,12 +20,8 @@ export default function Header() {
           aria-label="Mukhtar Bello home"
           onClick={() => setOpen(false)}
         >
-          M<span>B</span>
-          <i />
+          MUKBAL<span>.</span>
         </Link>
-        <div className="header-email">
-          <CopyEmail compact />
-        </div>
         <div className="nav-actions">
           <ul id="nav-menu" className={`nav-links ${open ? "is-open" : ""}`}>
             <li>
@@ -51,6 +46,13 @@ export default function Header() {
               </li>
             ))}
           </ul>
+          <Link
+            href="/contact"
+            className="header-cta"
+            onClick={() => setOpen(false)}
+          >
+            LET&apos;S TALK <Icon name="diagonal" size={15} />
+          </Link>
           <button
             className="menu-button"
             type="button"

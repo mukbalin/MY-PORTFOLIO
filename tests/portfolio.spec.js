@@ -1,5 +1,5 @@
 ﻿const { test, expect } = require("@playwright/test");
-test("space landing, background controls, and route navigation", async ({
+test("creative landing, smooth scrolling, and route navigation", async ({
   page,
   request,
 }) => {
@@ -10,23 +10,13 @@ test("space landing, background controls, and route navigation", async ({
     "MUKHTAR",
   );
   await expect(page.locator(".hero-portrait img")).toBeVisible();
-  await page
-    .getByRole("button", { name: "Pause background animation" })
-    .click();
   await expect(
-    page.getByRole("button", { name: "Resume background animation" }),
-  ).toHaveAttribute("aria-pressed", "true");
-  const frozen = await page.locator("canvas").evaluate((c) => c.toDataURL());
-  await page.mouse.move(100, 200);
-  await page.evaluate(
-    () =>
-      new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
-  );
-  expect(await page.locator("canvas").evaluate((c) => c.toDataURL())).toBe(
-    frozen,
-  );
+    page.getByRole("heading", { name: /selected work/i }),
+  ).toBeVisible();
+  await expect(page.locator(".creative-marquee")).toBeVisible();
+  await expect(page.locator("html")).toHaveClass(/lenis/);
   await page.screenshot({
-    path: "test-results/space-desktop.png",
+    path: "test-results/creative-desktop.png",
     animations: "disabled",
   });
   await page
@@ -39,6 +29,11 @@ test("space landing, background controls, and route navigation", async ({
       .getByRole("navigation")
       .getByRole("link", { name: "About", exact: true }),
   ).toHaveAttribute("aria-current", "page");
+  await page.screenshot({
+    path: "test-results/creative-about.png",
+    fullPage: true,
+    animations: "disabled",
+  });
   for (const path of ["/Mukhtar_Bello_CV.pdf", "/Mukhtar_Bello_RESUME.pdf"]) {
     const response = await request.get(path);
     expect(response.ok()).toBeTruthy();
@@ -83,11 +78,6 @@ test("service accordions, skill filters, keyboard search, and reveals", async ({
     await expect(target).toHaveCSS("opacity", "1");
   }
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-  await page.screenshot({
-    path: "test-results/space-about.png",
-    fullPage: true,
-    animations: "disabled",
-  });
 });
 test("project modal supports keyboard dismissal and focus restoration", async ({
   page,
@@ -103,10 +93,6 @@ test("project modal supports keyboard dismissal and focus restoration", async ({
       .getByRole("dialog")
       .getByRole("heading", { name: "PERSONAL PORTFOLIO" }),
   ).toBeVisible();
-  await page.screenshot({
-    path: "test-results/space-project-dialog.png",
-    animations: "disabled",
-  });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).not.toBeVisible();
   await expect(trigger).toBeFocused();
@@ -189,8 +175,8 @@ test("custom cursor follows the pointer, reacts to controls, and yields to text 
     "data-visible",
     "",
   );
-  await expect(page.locator("html")).toHaveClass("has-custom-cursor");
-  await page.getByRole("link", { name: "GET IN TOUCH", exact: true }).hover();
+  await expect(page.locator("html")).toHaveClass(/has-custom-cursor/);
+  await page.getByRole("link", { name: "EXPLORE MY WORK" }).hover();
   await expect(page.locator(".custom-cursor")).toHaveAttribute(
     "data-hover",
     "",
@@ -206,7 +192,7 @@ test("custom cursor follows the pointer, reacts to controls, and yields to text 
   await expect(page.locator(".custom-cursor")).not.toHaveAttribute(
     "data-visible",
   );
-  await expect(page.locator("html")).not.toHaveClass("has-custom-cursor");
+  await expect(page.locator("html")).not.toHaveClass(/has-custom-cursor/);
   await expect
     .poll(async () => {
       await page.mouse.move(100 + (moveAttempt++ % 2), 150);
@@ -222,7 +208,7 @@ test("custom cursor follows the pointer, reacts to controls, and yields to text 
     "data-visible",
   );
 });
-test("touch and reduced motion retain a static starfield and native cursor", async ({
+test("touch and reduced motion retain native scrolling and cursor", async ({
   browser,
 }) => {
   const context = await browser.newContext({
@@ -233,19 +219,11 @@ test("touch and reduced motion retain a static starfield and native cursor", asy
   });
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:3107");
+  await expect(page.locator("html")).not.toHaveClass(/lenis-smooth/);
   await page.getByRole("button", { name: "Open main menu" }).tap();
   await expect(
     page.getByRole("button", { name: "Close main menu" }),
   ).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator(".custom-cursor")).toBeHidden();
-  const frozen = await page.locator("canvas").evaluate((c) => c.toDataURL());
-  await page.mouse.move(180, 250);
-  await page.evaluate(
-    () =>
-      new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
-  );
-  expect(await page.locator("canvas").evaluate((c) => c.toDataURL())).toBe(
-    frozen,
-  );
   await context.close();
 });

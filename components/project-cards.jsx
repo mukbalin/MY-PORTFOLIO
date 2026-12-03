@@ -13,11 +13,11 @@ function Preview() {
       </div>
       <div className="mini-site-body">
         <div>
-          <small>HELLO, WORLD.</small>
+          <small>A LITTLE BIT OF ME.</small>
           <strong>
-            MUKHTAR
+            MUKBAL
             <br />
-            <em>BELLO</em>
+            <em>ONLINE</em>
           </strong>
         </div>
         <div className="mini-site-portrait">
@@ -26,7 +26,7 @@ function Preview() {
         <div className="mini-site-role">
           WEB
           <br />
-          <span>DEVELOPER</span>
+          <span>WITH FEELING</span>
         </div>
       </div>
       <div className="mini-site-bottom">
@@ -118,10 +118,10 @@ export default function ProjectCards() {
         </h2>
         <Preview />
         <p>
-          A responsive Next.js portfolio built to bring my work and personality
-          together. It includes a pointer-responsive starfield, accessible
-          service accordions, searchable skills, and a contact form that opens
-          an email draft.
+          A responsive Next.js portfolio designed to bring my work and
+          personality together, with expressive motion, a considered visual
+          system, searchable skills, and a contact form that opens an email
+          draft.
         </p>
         <div className="tech-chips">
           <span>NEXT.JS</span>
