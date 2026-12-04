@@ -106,17 +106,34 @@ test("featured projects link to live sites and show local previews", async ({
 }) => {
   await page.goto("/projects");
   const projects = [
-    ["BAUCHI INNOVATION NETWORK", "https://bauchiinnovationnetwork.startupbauchi.com/"],
-    ["FRIENDLY MEALS", "https://friendly-meals-web.vercel.app/"],
+    {
+      title: "BAUCHI INNOVATION NETWORK",
+      href: "https://bauchiinnovationnetwork.startupbauchi.com/",
+    },
+    {
+      title: "FRIENDLY MEALS",
+      href: "https://friendly-meals-web.vercel.app/",
+    },
+    { title: "MOTIONGUARD AI", private: true },
+    {
+      title: "HEALTHPULSE AI",
+      href: "https://github.com/mukbalin/healthpulse-ai",
+    },
   ];
 
-  for (const [title, href] of projects) {
+  for (const { title, href, private: isPrivate } of projects) {
     const card = page.locator(".work-card").filter({ hasText: title });
     await expect(card.locator("img")).toBeVisible();
-    await expect(card.locator(`a[href="${href}"]`).first()).toHaveAttribute(
-      "target",
-      "_blank",
-    );
+    if (isPrivate) {
+      await expect(card.locator(".project-card-status")).toHaveText(
+        "PRIVATE REPOSITORY",
+      );
+    } else {
+      await expect(card.locator(`a[href="${href}"]`).first()).toHaveAttribute(
+        "target",
+        "_blank",
+      );
+    }
   }
 });
 

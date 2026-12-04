@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <linearGradient id="background" x1="100" y1="70" x2="1340" y2="840" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#11283A"/>
+      <stop offset="1" stop-color="#080D12"/>
+    </linearGradient>
+    <linearGradient id="chart" x1="340" y1="365" x2="1110" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55D6FF"/>
+      <stop offset="1" stop-color="#70E0A1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" rx="28" fill="url(#background)"/>
+  <path d="M0 180H1440M0 720H1440M180 0V900M1260 0V900" stroke="#A7DFFF" stroke-opacity=".06"/>
+  <text x="88" y="106" fill="#55D6FF" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5">EXPLORATORY HEALTH DATA DASHBOARD</text>
+  <text x="88" y="180" fill="#E8F0F6" font-family="Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="2">HEALTHPULSE AI</text>
+  <rect x="1120" y="78" width="230" height="54" rx="27" fill="#70E0A1" fill-opacity=".12" stroke="#70E0A1" stroke-opacity=".48"/>
+  <circle cx="1154" cy="105" r="7" fill="#70E0A1"/>
+  <text x="1173" y="113" fill="#A9F2C8" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">SYNTHETIC DATA</text>
+  <text x="88" y="228" fill="#9AA9B8" font-family="Arial, sans-serif" font-size="25">Interactive views for system capacity, workforce pressure, and scenarios.</text>
+  <rect x="88" y="286" width="1264" height="384" rx="22" fill="#0B141E" fill-opacity=".82" stroke="#273746"/>
+  <path d="M150 360H1290M150 438H1290M150 516H1290M150 594H1290" stroke="#9AA9B8" stroke-opacity=".13" stroke-dasharray="5 12"/>
+  <path d="M170 567L305 532L440 548L575 447L710 472L845 401L980 428L1115 354L1270 382" stroke="url(#chart)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#55D6FF" stroke="#0B141E" stroke-width="8">
+    <circle cx="170" cy="567" r="12"/><circle cx="305" cy="532" r="12"/>
+    <circle cx="440" cy="548" r="12"/><circle cx="575" cy="447" r="12"/>
+    <circle cx="710" cy="472" r="12"/><circle cx="845" cy="401" r="12"/>
+    <circle cx="980" cy="428" r="12"/><circle cx="1115" cy="354" r="12"/>
+    <circle cx="1270" cy="382" r="12"/>
+  </g>
+  <text x="88" y="762" fill="#79CDE2" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="4">CAPACITY TRENDS</text>
+  <text x="555" y="762" fill="#79CDE2" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="4">WORKFORCE PRESSURE</text>
+  <text x="1088" y="762" fill="#79CDE2" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="4">SCENARIO EXPLORER</text>
+  <text x="88" y="824" fill="#9AA9B8" font-family="Arial, sans-serif" font-size="20">Illustrative analysis only — not for clinical or operational decisions.</text>
+</svg>

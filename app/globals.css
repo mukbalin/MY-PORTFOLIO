@@ -1073,6 +1073,16 @@ svg {
   font-size: 12px;
   line-height: 1.8;
 }
+.project-card-status {
+  border: 1px solid var(--border);
+  padding: 3px 7px;
+  color: var(--muted);
+  font: 7px/1.5 var(--font-mono);
+  letter-spacing: 0.6px;
+}
+.project-open-static {
+  cursor: default;
+}
 .next-project {
   padding: 37px 30px;
   display: flex;

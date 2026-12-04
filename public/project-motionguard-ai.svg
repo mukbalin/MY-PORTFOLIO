@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <linearGradient id="background" x1="120" y1="80" x2="1320" y2="840" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102538"/>
+      <stop offset="1" stop-color="#080D12"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="540" y1="250" x2="930" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55D6FF" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#55D6FF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" rx="28" fill="url(#background)"/>
+  <path d="M0 180H1440M0 720H1440M180 0V900M1260 0V900" stroke="#A7DFFF" stroke-opacity=".06"/>
+  <circle cx="720" cy="480" r="290" fill="url(#glow)"/>
+  <circle cx="720" cy="460" r="205" stroke="#55D6FF" stroke-opacity=".12"/>
+  <circle cx="720" cy="460" r="156" stroke="#55D6FF" stroke-opacity=".12" stroke-dasharray="4 14"/>
+  <text x="88" y="106" fill="#55D6FF" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5">COMPUTER VISION / MOVEMENT ANALYSIS</text>
+  <text x="88" y="180" fill="#E8F0F6" font-family="Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="2">MOTIONGUARD AI</text>
+  <text x="88" y="228" fill="#9AA9B8" font-family="Arial, sans-serif" font-size="25">A prototype exploring posture, activity, and potential-fall detection.</text>
+  <g stroke="#55D6FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+    <path d="M720 318V454"/>
+    <path d="M720 365L614 425L558 514"/>
+    <path d="M720 365L826 425L882 514"/>
+    <path d="M720 454L640 584L610 710"/>
+    <path d="M720 454L800 584L830 710"/>
+  </g>
+  <g fill="#B8F2FF" stroke="#102538" stroke-width="10">
+    <circle cx="720" cy="284" r="38"/>
+    <circle cx="720" cy="365" r="18"/>
+    <circle cx="614" cy="425" r="18"/>
+    <circle cx="558" cy="514" r="18"/>
+    <circle cx="826" cy="425" r="18"/>
+    <circle cx="882" cy="514" r="18"/>
+    <circle cx="720" cy="454" r="20"/>
+    <circle cx="640" cy="584" r="18"/>
+    <circle cx="610" cy="710" r="18"/>
+    <circle cx="800" cy="584" r="18"/>
+    <circle cx="830" cy="710" r="18"/>
+  </g>
+  <rect x="88" y="778" width="1264" height="2" fill="#55D6FF" fill-opacity=".25"/>
+  <text x="88" y="830" fill="#79CDE2" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="4">POSE TRACKING</text>
+  <text x="555" y="830" fill="#79CDE2" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="4">ACTIVITY CLASSIFICATION</text>
+  <text x="1088" y="830" fill="#79CDE2" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="4">EVENT LOGGING</text>
+</svg>
