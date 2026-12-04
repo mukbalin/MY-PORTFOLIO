@@ -3,7 +3,69 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRef } from "react";
 import portrait from "../public/mukbal.jpg";
+import bauchiPreview from "../public/project-bauchi-innovation-network.png";
+import friendlyMealsPreview from "../public/project-friendly-meals.png";
 import Icon from "./icon";
+
+function ProjectLinkCard({
+  number,
+  category,
+  title,
+  image,
+  description,
+  tags,
+  href,
+}) {
+  return (
+    <article className="work-card">
+      <div className="work-heading">
+        <span className="work-number">{number}</span>
+        <div>
+          <p className="eyebrow">{category}</p>
+          <h2>{title}</h2>
+        </div>
+      </div>
+      <a
+        className="project-open frame"
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Visit ${title} website (opens in a new tab)`}
+      >
+        <Image
+          className="project-screenshot"
+          src={image}
+          alt={`${title} homepage`}
+          width={1440}
+          height={900}
+          sizes="(max-width: 850px) 100vw, 45vw"
+        />
+        <span className="project-hover">
+          <Icon name="diagonal" size={22} />
+          VISIT LIVE SITE
+        </span>
+      </a>
+      <div className="work-bottom">
+        <div className="tech-chips">
+          {tags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
+        <a
+          className="text-link"
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LIVE SITE
+          <Icon name="diagonal" size={16} />
+        </a>
+      </div>
+      <p className="project-description">{description}</p>
+    </article>
+  );
+}
+
 function Preview() {
   return (
     <div className="project-art" aria-hidden="true">
@@ -41,9 +103,27 @@ export default function ProjectCards() {
   return (
     <>
       <div className="work-grid">
+        <ProjectLinkCard
+          number="01"
+          category="ECOSYSTEM / COMMUNITY PLATFORM"
+          title="BAUCHI INNOVATION NETWORK"
+          image={bauchiPreview}
+          description="A directory and ecosystem map connecting startups, innovation hubs, talent, and support organisations across Bauchi State."
+          tags={["ECOSYSTEM", "DIRECTORY", "BAUCHI STATE"]}
+          href="https://bauchiinnovationnetwork.startupbauchi.com/"
+        />
+        <ProjectLinkCard
+          number="02"
+          category="AI / FOOD TECH"
+          title="FRIENDLY MEALS"
+          image={friendlyMealsPreview}
+          description="An AI-powered meal companion for generating recipes, planning meals, scanning recipes, and getting help with cooking."
+          tags={["AI RECIPES", "MEAL PLANNING", "FOOD TECH"]}
+          href="https://friendly-meals-web.vercel.app/"
+        />
         <article className="work-card">
           <div className="work-heading">
-            <span className="work-number">01</span>
+            <span className="work-number">03</span>
             <div>
               <p className="eyebrow">FRONT-END / CREATIVE DEVELOPMENT</p>
               <h2>
@@ -112,7 +192,7 @@ export default function ProjectCards() {
         >
           <Icon name="close" size={22} />
         </button>
-        <p className="eyebrow">PROJECT 01 / PERSONAL WEBSITE</p>
+        <p className="eyebrow">PROJECT 03 / PERSONAL WEBSITE</p>
         <h2 id="project-dialog-title">
           PERSONAL <span>PORTFOLIO</span>
         </h2>

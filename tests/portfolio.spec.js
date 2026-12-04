@@ -100,6 +100,26 @@ test("project modal supports keyboard dismissal and focus restoration", async ({
   await page.getByRole("button", { name: "Close project details" }).click();
   await expect(page.getByRole("dialog")).not.toBeVisible();
 });
+
+test("featured projects link to live sites and show local previews", async ({
+  page,
+}) => {
+  await page.goto("/projects");
+  const projects = [
+    ["BAUCHI INNOVATION NETWORK", "https://bauchiinnovationnetwork.startupbauchi.com/"],
+    ["FRIENDLY MEALS", "https://friendly-meals-web.vercel.app/"],
+  ];
+
+  for (const [title, href] of projects) {
+    const card = page.locator(".work-card").filter({ hasText: title });
+    await expect(card.locator("img")).toBeVisible();
+    await expect(card.locator(`a[href="${href}"]`).first()).toHaveAttribute(
+      "target",
+      "_blank",
+    );
+  }
+});
+
 test("mobile navigation, responsive layouts, reduced motion, and contact", async ({
   page,
   context,

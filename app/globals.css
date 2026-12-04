@@ -945,6 +945,17 @@ svg {
   display: block;
   text-align: left;
 }
+.project-screenshot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s;
+}
+.project-open:hover .project-screenshot {
+  transform: scale(1.025);
+}
 .project-art {
   background: radial-gradient(ellipse at center, #0f253280, #060b11);
   padding: 18px;
@@ -1054,6 +1065,13 @@ svg {
 .work-bottom .text-link {
   font-size: 8px;
   white-space: nowrap;
+}
+.project-description {
+  max-width: 440px;
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
 }
 .next-project {
   padding: 37px 30px;
@@ -3057,6 +3075,10 @@ textarea:focus-visible {
 .next-project .button {
   color: var(--bg);
   background: var(--cyan);
+}
+
+.work-grid > .next-project {
+  margin-top: 0;
 }
 
 .project-orbit,
