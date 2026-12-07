@@ -1,6 +1,8 @@
 ﻿"use client";
 import { useState, useRef, useEffect } from "react";
 import Icon from "./icon";
+import { beginNavigationLockPrefetch } from "next/dist/client/components/segment-cache/navigation-testing-lock";
+import { runWithLocalSpanSink } from "next/dist/server/lib/trace/span-store";
 const tools = [
   {
     name: "HTML",
